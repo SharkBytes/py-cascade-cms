@@ -35,6 +35,13 @@ def test_system_steps_without_owner_parse_with_owner_none():
     assert all(s.owner is None for s in system_steps)
 
 
+def test_success_only_body_parses_with_no_workflow():
+    content = parse_workflow_information(load("read_workflow_information_none.json"))._content
+
+    assert isinstance(content, workflowInformation)
+    assert content.workflow is None
+
+
 def test_cascade_error_body_still_surfaces_as_cascade_error():
     raw = b'{"success": false, "message": "Asset is not in a workflow"}'
 

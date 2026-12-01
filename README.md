@@ -162,14 +162,8 @@ Each wrapper gets its own file, even when two are created in the same second.
 
 ```python
 debug_config = {
-    "log_dir": "./logs",
-    "log_operations": True,
-    "log_callbacks": True,
-    "log_responses": True,
-    "show_payload_data": True,
-    "show_network_headers": False,
-    "show_error_variables": True,
-    "response_line_limit": 8,   # -1 = dump full response body
+    "log_dir": "./logs",                # logfile plus {uuid}_request.json / {uuid}_response.json
+    "show_network_headers": False,      # also log HTTP request/response headers
 }
 
 with Cascade(environment_variables, debug=debug_config) as cascade:
@@ -217,8 +211,8 @@ instead of capturing stdout:
   cannot** (another process, no active run): have them return values and note them in the main
   script.
 
-All keys are required in debug mode — there are no inferred defaults, so you always know what
-you opted into.
+Both keys are optional: `log_dir` defaults to `./logs` and `show_network_headers` defaults to
+`False`. Only these two keys are recognized; unknown keys are ignored.
 
 ## Development
 
