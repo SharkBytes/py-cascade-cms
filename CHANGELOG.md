@@ -2,19 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.10.2]
+
+### Changed
+- **Breaking:** `workflowInformation.workflow` is now `WorkflowBase | None`. It is `None` when the asset has no active workflow, so check for `None` before reading its attributes.
+
+### Fixed
+- `readWorkflowInformation` no longer fails validation on a page with no active workflow. Cascade replies with a bare `{"success": true}` there, which now parses with `workflow=None`.
+- `SimplePayload.format_builder` docstring: the example code block sat inside `Returns:`, so the generated docs rendered it as a `dict` return type. It now sits in its own `Example:` section, and a garbled sentence and a stale `handler` argument were removed. Docs only, no runtime change.
+
+**Files changed:** `src/cascade_cms/cmstypes.py`, `tests/test_workflow_information.py`, `tests/fixtures/read_workflow_information_none.json`, `CHANGELOG.md`, `pyproject.toml`
+
 ## [3.10.1]
 
 ### Changed
 - **Breaking:** `workflowInformation` is now an envelope with a `workflow` field holding a new `WorkflowBase` model. Read `result.workflow.current_step`, `result.workflow.name`, and so on, instead of the top-level attributes. The `success` key is ignored.
-- **Breaking:** `workflowInformation.workflow` is `WorkflowBase | None`. It is `None` when the asset has no active workflow, so check for `None` before reading its attributes.
 
 ### Fixed
 - `readWorkflowInformation` now parses real Cascade responses. Previously the `workflow` wrapper, `orderedSteps`/`unorderedSteps`/`startDate`/`endDate` keys, and the `id` key (was `workflowInfoId`) did not match the model.
-- `readWorkflowInformation` no longer fails validation on a page with no active workflow. Cascade replies with a bare `{"success": true}` there, which now parses with `workflow=None`.
 - `WorkflowSteps.owner` defaults to `None`; system steps omit it.
-- `SimplePayload.format_builder` docstring: the example code block sat inside `Returns:`, so the generated docs rendered it as a `dict` return type. It now sits in its own `Example:` section, and a garbled sentence and a stale `handler` argument were removed. Docs only, no runtime change.
 
-**Files changed:** `src/cascade_cms/cmstypes.py`, `tests/test_workflow_information.py`, `tests/fixtures/read_workflow_information.json`, `tests/fixtures/read_workflow_information_none.json`, `CHANGELOG.md`
+**Files changed:** `src/cascade_cms/cmstypes.py`, `tests/test_workflow_information.py`, `tests/fixtures/read_workflow_information.json`, `CHANGELOG.md`, `pyproject.toml`
 
 ## [3.10.0]
 
