@@ -19,7 +19,7 @@ dependencies = [
 dev = ["pytest", "pytest-asyncio", "mypy", "ruff", "build", "twine>=7.0.0"]
 
 [project.urls]
-Homepage = "https://github.com/Sharkdroid/py-cascade-cms"
+Homepage = "https://github.com/SharkBytes/py-cascade-cms"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cascade_cms"]
